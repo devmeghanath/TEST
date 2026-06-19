@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_invoice_form_inherit" model="ir.ui.view">
+        <field name="name">account.move.form.inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='id']" position="before">
+                <!-- <widget name="web_ribbon" title="Editing Restricted" bg_color="text-bg-danger" invisible="not is_editing_restricted or is_editing_blocked"/> -->
+                <widget name="web_ribbon" title="Editing Blocked" bg_color="text-bg-danger" invisible="not is_editing_blocked"/>
+                <widget name="web_ribbon" title="Posting Restricted" bg_color="text-bg-danger" invisible="not is_booking_restricted or is_editing_blocked"/>
+                <!-- <field name="is_editing_restricted" invisible="1"/> -->
+                <field name="post_datetime" invisible="1"/>
+                <field name="is_editing_blocked" invisible="1"/>
+                <field name="is_booking_restricted" invisible="1"/>
+                <field name="is_editing_restricted_for_user" invisible="1"/>
+                <!-- Approval user identification field -->
+                <field name="can_current_user_approve" invisible="1"/>
+            </xpath>
+
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning" role="alert"
+                    invisible="not is_editing_restricted_for_user">
+                    <i class="fa fa-lock"/> This record is locked. Contact a Restricted Transactions Approver to make changes.
+                </div>
+            </xpath>
+
+            <!-- Lock entire form content area is handled in python _get_view -->
+
+            <xpath expr="//field[@name='invoice_date']" position="after">
+                <field name="purchase_bill_received_date" placeholder="Purchase Bill Received Date" invisible="move_type not in ('in_invoice', 'in_refund')" required="1" readonly="state != 'draft'"/>
+            </xpath>
+
+           <!-- Approval -->
+
+            <xpath expr="//button[@name='action_post'][2]" position="after">
+                <button name="%(accu_accounting_customizations.action_open_request_approval_wizard)d"
+                        string="Request for Approval"
+                        type="action"
+                        class="btn-primary"
+                        invisible="state not in ('draft') or move_type not in ('out_receipt','in_receipt')"
+                        groups="account.group_account_invoice"/>
+                <button name="action_approve_request"
+                        string="Approve"
+                        type="object"
+                        class="btn-primary"
+                        invisible="not can_current_user_approve or state != 'waiting_approval'"/>
+                <button name="%(accu_accounting_customizations.action_open_reject_approval_wizard)d"
+                        string="Reject"
+                        type="action"
+                        invisible="not can_current_user_approve or state != 'waiting_approval'"/>
+            </xpath>
+
+            <xpath expr="//button[@name='button_draft']" position="attributes">
+                <attribute name="invisible">not show_reset_to_draft_button and state != 'rejected'</attribute>
+            </xpath>
+
+            <xpath expr="//notebook//page[@name='other_info']" position="before">
+                <page string="Approvers" invisible="move_type not in ('out_receipt','in_receipt') or not approval_line_ids">
+                    <field name="approval_line_ids" nolabel="1" readonly="1">
+                        <list create="false" delete="false" edit="false"
+                              decoration-info="approval_status == 'draft'"
+                              decoration-success="approval_status == 'approved'"
+                              decoration-danger="approval_status == 'rejected'">
+                            <field name="approver_id" readonly="1"/>
+                            <field name="approval_status" readonly="1"/>
+                            <field name="rejected_reason" readonly="1"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+
+
+
+
+        </field>
+    </record>
+
+
+
+    <record id="view_in_invoice_bill_tree_inherit" model="ir.ui.view">
+        <field name="name">account.move.view.tree.inherit</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_in_invoice_bill_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_date']" position="after">
+                <field name="purchase_bill_received_date" invisible="move_type not in ('in_invoice', 'in_refund')"
+                 string="Received Date"
+                />
+            </xpath>
+        </field>
+    </record>
+
+
+
+</odoo>

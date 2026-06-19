@@ -1,0 +1,66 @@
+<odoo>
+    <record id="email_template_purchase_approval" model="mail.template">
+        <field name="name">Purchase Order: Approval Required</field>
+        <field name="model_id" ref="accu_purchase_order_customization.model_purchase_approval_line"/>
+        <field name="subject">Approval Required for {{ object.order_id.name }}</field>
+        
+        <field name="email_to">{{ object.user_id.email }}</field>
+       <field name="partner_to">{{ object.user_id.partner_id.id }}</field>
+       
+        
+        <field name="description">Sent to the assigned approver when a Purchase Order requires their validation.</field>
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px; font-family: 'Verdana', Arial, Helvetica, sans-serif;">
+                <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                    Hello <t t-out="object.user_id.name"/>,
+                    <br/><br/>
+                    A purchase order <strong t-out="object.order_id.name"/> is waiting for your approval.
+                    <br/><br/>
+                    <div style="margin: 16px 0px 16px 0px;">
+                        <a t-attf-href="/web#id={{ object.order_id.id }}&amp;model=purchase.order&amp;view_type=form"
+                           style="background-color: #875A7B; padding: 10px 20px; text-decoration: none; color: #ffffff; border-radius: 5px; font-size: 13px; font-weight: bold;">
+                            View Purchase Order
+                        </a>
+                    </div>
+                    <br/>
+                    Thank you.
+                </p>
+            </div>
+        </field>
+    </record>
+
+
+  # rejection template
+    <record id="email_template_purchase_rejection" model="mail.template">
+        <field name="name">Purchase Order: Rejected</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="subject">REJECTED: Purchase Order {{ object.name }}</field>
+        
+        <field name="email_to">{{ object.user_id.email }}</field>
+        <field name="partner_to">{{ object.user_id.partner_id.id }}</field>
+        
+        <field name="description">Sent to the Purchase Representative when an approver rejects the order.</field>
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px; font-family: 'Verdana', Arial, Helvetica, sans-serif;">
+                <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                    Hello <t t-out="object.user_id.name"/>,
+                    <br/><br/>
+                    Your Purchase Order <strong t-out="object.name"/> has been <span style="color: #dd0000; font-weight: bold;">REJECTED</span>.
+                    <br/><br/>
+                    <strong>Reason for Rejection:</strong><br/>
+                    <i t-out="ctx.get('rejection_reason', 'No reason provided')"/>
+                    <br/><br/>
+                    You can view the order and the approval history here:
+                    <div style="margin: 16px 0px 16px 0px;">
+                        <a t-attf-href="/web#id={{ object.id }}&amp;model=purchase.order&amp;view_type=form"
+                           style="background-color: #875A7B; padding: 10px 20px; text-decoration: none; color: #ffffff; border-radius: 5px; font-size: 13px; font-weight: bold;">
+                            View Purchase Order
+                        </a>
+                    </div>
+                    <br/>
+                    Thank you.
+                </p>
+            </div>
+        </field>
+    </record>
+</odoo>

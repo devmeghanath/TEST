@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fleet_vehicle_form_inherit_document" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.inherit.document</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_documents" type="object" class="oe_stat_button" icon="fa-book" help="Documents for this vehicle">
+                    <field name="document_count" widget="statinfo" string="Documents"/>
+                </button>
+            </xpath>
+            <xpath expr="//widget[@name='web_ribbon']" position="before">
+                <widget name="web_ribbon" title="Doc Expired" bg_color="text-bg-danger" invisible="not document_expired"/>
+                <widget name="web_ribbon" title="Doc Near Expiry" bg_color="text-bg-warning" invisible="not document_near_expiry or document_expired"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_fleet_vehicle_tree_inherit_document" model="ir.ui.view">
+        <field name="name">fleet.vehicle.tree.inherit.document</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name='decoration-warning'>document_near_expiry and not document_expired</attribute>
+                <attribute name='decoration-danger'>document_expired</attribute>
+            </xpath>
+            <xpath expr="//field[@name='license_plate']" position="after">
+                <field name="document_near_expiry" invisible="1"/>
+                <field name="document_expired" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_fleet_vehicle_filter_inherit_document" model="ir.ui.view">
+        <field name="name">fleet.vehicle.filter.inherit.document</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='groupby_model']" position="before">
+                <filter string="Document Expired" name="filter_document_expired" domain="[('document_expired', '=', True)]"/>
+                <filter string="Document Near Expiry" name="filter_document_near_expiry" domain="[('document_near_expiry', '=', True)]"/>
+                <separator/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

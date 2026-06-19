@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_account_move_request_approval_wizard_form" model="ir.ui.view">
+        <field name="name">account.move.request.approval.wizard.form</field>
+        <field name="model">account.move.request.approval.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Request for Approval">
+                <sheet>
+                    <group>
+                        <field name="move_id" invisible="1"/>
+                        <field name="allowed_approver_ids" invisible="1"/>
+                        <field name="approver_id" domain="[('id', 'in', allowed_approver_ids)]" widget="many2one_avatar_user"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_request_approval" type="object" string="Proceed" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_account_move_reject_approval_wizard_form" model="ir.ui.view">
+        <field name="name">account.move.reject.approval.wizard.form</field>
+        <field name="model">account.move.reject.approval.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reject Approval">
+                <sheet>
+                    <group>
+                        <field name="move_id" invisible="1"/>
+                        <field name="reason"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_confirm_rejection" type="object" string="Reject" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_open_request_approval_wizard" model="ir.actions.act_window">
+        <field name="name">Request for Approval</field>
+        <field name="res_model">account.move.request.approval.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_move_id': active_id}</field>
+    </record>
+
+    <record id="action_open_reject_approval_wizard" model="ir.actions.act_window">
+        <field name="name">Reject Approval</field>
+        <field name="res_model">account.move.reject.approval.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_move_id': active_id}</field>
+    </record>
+
+</odoo>

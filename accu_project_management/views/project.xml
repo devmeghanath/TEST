@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="inherit_view_id_project" model="ir.ui.view">
+        <field name="name">project.project.view.form.inherit</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="project_total_budget"/>
+                <field name="project_remaining_budget"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_form2_inherit_employee_assignee" model="ir.ui.view">
+        <field name="name">project.task.view.form.inherit.employee</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='user_ids']" position="after">
+                <field name="employee_assignee_ids" widget="many2many_avatar_employee"/>
+            </xpath>
+            <xpath expr="//field[@name='child_ids']//list//field[@name='user_ids']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='child_ids']//list//field[@name='user_ids']" position="after">
+                <field name="employee_assignee_ids" widget="many2many_avatar_employee" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_kanban_inherit_employee_assignee" model="ir.ui.view">
+        <field name="name">project.task.view.kanban.inherit.employee</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='user_ids']" position="after">
+                <field name="employee_assignee_ids" widget="many2many_avatar_employee"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_tree2_inherit_employee_assignee" model="ir.ui.view">
+        <field name="name">project.task.view.tree.inherit.employee</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_tree2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='user_ids']" position="after">
+                <field name="employee_assignee_ids" widget="many2many_avatar_employee"/>
+            </xpath>
+        </field>
+    </record>
+
+
+     <record id="open_view_all_tasks_list_view" model="ir.ui.view">
+        <field name="name">open_view_all_tasks_list_view_employee</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.open_view_all_tasks_list_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_gantt_inherit_all_task_employee" model="ir.ui.view">
+        <field name="name">project.task.all.gantt.inherit.employee</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project_enterprise.view_task_gantt_inherit_all_task"/>
+        <field name="arch" type="xml">
+            <xpath expr="//gantt" position="attributes">
+                <attribute name="default_group_by">employee_assignee_ids</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

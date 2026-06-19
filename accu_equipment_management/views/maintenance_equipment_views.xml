@@ -1,0 +1,54 @@
+<odoo>
+     <record id="hr_employee_view_form_inherit" model="ir.ui.view">
+        <field name="name">hr.employee.view.form.inherit.maintenance.employee</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='%(maintenance.hr_equipment_request_action_from_equipment)d']" position="before">
+                <field name="is_hr_user" invisible="1"/>
+            </xpath>
+            <xpath expr="//button[@name='%(maintenance.hr_equipment_request_action_from_equipment)d']" position="attributes">
+                <attribute name="invisible">is_hr_user</attribute>
+            </xpath>
+            <xpath expr="//page[@name='maintenance']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='maintenance_team_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='technician_user_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+
+
+    <record id="hr_equipment_view_tree_inherit" model="ir.ui.view">
+        <field name="name">hr.equipment.view.tree.inherit.maintenance.employee</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='technician_user_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+
+    <menuitem
+        id="maintenance.menu_maintenance_title"
+        name="Maintenance"
+        web_icon="maintenance,static/description/icon.png"
+        groups="base.group_no_one"
+        sequence="160"/>
+
+    <menuitem
+        id="maintenance.menu_m_request"
+        name="Maintenance"
+        parent="maintenance.menu_maintenance_title"
+        groups="base.group_no_one"
+        sequence="1"/>
+
+</odoo>

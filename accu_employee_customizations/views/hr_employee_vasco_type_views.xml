@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_employee_vasco_type_form" model="ir.ui.view">
+        <field name="name">hr.employee.vasco.type.form</field>
+        <field name="model">hr.employee.vasco.type</field>
+        <field name="arch" type="xml">
+            <form string="Vasco Type">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="sequence_id" readonly="1" groups="base.group_no_one"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hr_employee_vasco_type_tree" model="ir.ui.view">
+        <field name="name">hr.employee.vasco.type.tree</field>
+        <field name="model">hr.employee.vasco.type</field>
+        <field name="arch" type="xml">
+            <list string="Vasco Types" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="sequence_id" readonly="1" groups="base.group_no_one"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_hr_employee_vasco_type" model="ir.actions.act_window">
+        <field name="name">Vasco Types</field>
+        <field name="res_model">hr.employee.vasco.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_hr_employee_vasco_type"
+              name="Employee Types"
+              parent="hr.menu_human_resources_configuration"
+              action="action_hr_employee_vasco_type"
+              sequence="10"/>
+</odoo>

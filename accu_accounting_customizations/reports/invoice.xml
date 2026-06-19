@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="l10n_gcc_report_invoice_document" inherit_id="l10n_sa.l10n_sa_report_invoice_document">
+
+        <xpath expr="//div[@t-field='o.invoice_date']" position="replace">
+            <div t-esc="o.invoice_date.strftime('%d/%m/%Y')"/>
+        </xpath>
+
+        <xpath expr="//div[@t-field='o.invoice_date_due']" position="replace">
+            <div t-esc="o.invoice_date_due.strftime('%d/%m/%Y')"/>
+        </xpath>
+
+        <xpath expr="//div[@t-field='o.delivery_date']" position="replace">
+            <div t-esc="o.delivery_date.strftime('%d/%m/%Y')"/>
+        </xpath>
+
+    </template>
+
+    <template id="report_invoice_document" inherit_id="account.report_invoice_document">
+       <xpath expr="//div[@name='comment']" position="after">
+            <t t-if="o.move_type in ('in_receipt', 'out_receipt')">
+                <div style="padding-top: 50px; width: 100%; page-break-inside: avoid; display: block; clear: both;">
+
+                    <div style="float: left; width: 250px; text-align: center; display: block;">
+                        <div style="border: 1px solid black; width: 250px; height: 100px; margin-bottom: 5px; display: block;"></div>
+                        <strong>Received by</strong>
+                    </div>
+
+                    <div style="float: right; width: 250px; text-align: center; display: block;">
+                        <div style="border: 1px solid black; width: 250px; height: 100px; margin-bottom: 5px; display: block;"></div>
+                        <strong>Paid By</strong>
+                    </div>
+
+                    <div style="clear: both;"/>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+</odoo>

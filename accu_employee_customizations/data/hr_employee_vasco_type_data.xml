@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="vasco_type_aic" model="hr.employee.vasco.type">
+            <field name="name">AIC</field>
+            <field name="code">AIC</field>
+            <field name="sequence">10</field>
+        </record>
+        <record id="vasco_type_kkd" model="hr.employee.vasco.type">
+            <field name="name">KKD</field>
+            <field name="code">KKD</field>
+            <field name="sequence">20</field>
+        </record>
+        <record id="vasco_type_smss" model="hr.employee.vasco.type">
+            <field name="name">SMSS</field>
+            <field name="code">SMSS</field>
+            <field name="sequence">30</field>
+        </record>
+    </data>
+</odoo>

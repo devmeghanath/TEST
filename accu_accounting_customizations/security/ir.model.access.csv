@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_account_move_request_approval_wizard,access.account.move.request.approval.wizard,model_account_move_request_approval_wizard,account.group_account_invoice,1,1,1,1
+access_account_move_reject_approval_wizard,access.account.move.reject.approval.wizard,model_account_move_reject_approval_wizard,base.group_user,1,1,1,1
+access_account_move_approval_line,access.account.move.approval.line,model_account_move_approval_line,,1,1,1,1

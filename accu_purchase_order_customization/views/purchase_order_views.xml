@@ -1,0 +1,73 @@
+<odoo>
+    <record id="view_purchase_order_form_inherit_accu" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.accu</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//header/field[@name='state']" position="attributes">
+                <attribute name="statusbar_visible">draft,sent,to_approve,purchase</attribute>
+            </xpath>
+
+            <xpath expr="//button[@name='button_confirm'][1]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='button_confirm'][2]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+
+            <xpath expr="//button[@name='action_rfq_send'][1]" position="after">
+                <button name="action_confirm_customer" 
+                        string="Confirm" 
+                        type="object" 
+                        class="oe_highlight" 
+                        invisible="state not in ['draft', 'sent']"
+                        data-hotkey="v"/>
+            </xpath>
+
+            <xpath expr="//header" position="inside">
+                <button name="action_reset_to_draft" 
+                        string="Reset to Draft" 
+                        type="object" 
+                        invisible="state != 'to_approve'" 
+                        class="btn-secondary"/>
+            </xpath>
+
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="created_by"/>
+                <field name="verified_by"/>
+                <field name="approved_by"/>
+            </xpath>
+
+               <xpath expr="//notebook/page[1]" position="after">
+                <page string="Approvals" name="approvals" invisible="state not in ['to_approve']">
+                    <field name="approval_line_ids" readonly="1">
+                        <list decoration-success="status == 'approved'" 
+                              decoration-danger="status == 'rejected'" 
+                              create="0" 
+                              edit="0"
+                              delete="0">
+                            
+                            <field name="sequence" widget="handle"/>
+                            <field name="user_id" readonly="1" force_save="1"/>
+                            <field name="status" widget="badge" 
+                                   decoration-success="status == 'approved'" 
+                                   decoration-danger="status == 'rejected'"/>
+                            <field name="reason"/>
+                            
+                            <button name="action_approve" type="object" string="Approve" 
+                                    icon="fa-check" invisible="status != 'pending'"/>
+                            
+                            <button name="action_reject_wizard" 
+                                    type="object" 
+                                    string="Reject" 
+                                    icon="fa-times" 
+                                    invisible="status != 'pending'"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+            
+        </field>
+    </record>
+</odoo>

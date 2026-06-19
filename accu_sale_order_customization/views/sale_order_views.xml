@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_vasco_project" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.vasco.project</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            
+            <xpath expr="//field[@name='sale_order_template_id']" position="after">
+                <xpath expr="//field[@name='project_id']" position="move"/>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>

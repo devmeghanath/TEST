@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hr_employee_insurance_type_form" model="ir.ui.view">
+        <field name="name">hr.employee.insurance.type.form</field>
+        <field name="model">hr.employee.insurance.type</field>
+        <field name="arch" type="xml">
+            <form string="Insurance Type">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hr_employee_insurance_type_tree" model="ir.ui.view">
+        <field name="name">hr.employee.insurance.type.tree</field>
+        <field name="model">hr.employee.insurance.type</field>
+        <field name="arch" type="xml">
+            <list string="Insurance Types" editable="bottom">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_hr_employee_insurance_type" model="ir.actions.act_window">
+        <field name="name">Insurance Types</field>
+        <field name="res_model">hr.employee.insurance.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_hr_employee_insurance_type"
+              name="Insurance Types"
+              parent="hr.menu_human_resources_configuration"
+              action="action_hr_employee_insurance_type"
+              sequence="11"/>
+</odoo>

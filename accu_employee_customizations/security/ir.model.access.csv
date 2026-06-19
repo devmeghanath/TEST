@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_employee_vasco_type_user,hr.employee.vasco.type.user,model_hr_employee_vasco_type,base.group_user,1,0,0,0
+access_hr_employee_vasco_type_hr,hr.employee.vasco.type.hr,model_hr_employee_vasco_type,hr.group_hr_user,1,1,1,1
+access_hr_employee_insurance_type_user,hr.employee.insurance.type.user,model_hr_employee_insurance_type,base.group_user,1,0,0,0
+access_hr_employee_insurance_type_hr,hr.employee.insurance.type.hr,model_hr_employee_insurance_type,hr.group_hr_user,1,1,1,1
+access_hr_employee_religion_user,hr.employee.religion.user,model_hr_employee_religion,base.group_user,1,0,0,0
+access_hr_employee_religion_hr,hr.employee.religion.hr,model_hr_employee_religion,hr.group_hr_user,1,1,1,1

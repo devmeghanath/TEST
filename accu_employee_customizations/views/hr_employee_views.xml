@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_inherit_vasco" model="ir.ui.view">
+        <field name="name">hr.employee.form.vasco</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='job_id']" position="before">
+                <field name="vasco_type_id" options="{'no_create': True, 'no_open': True}"/>
+            </xpath>
+            <xpath expr="//field[@name='job_id']" position="after">
+                <field name="iqama_profession_id"/>
+                <field name="iqama_number"/>
+                <field name="iqama_expiry_date"/>
+                <field name="sponsor_details"/>
+            </xpath>
+            <xpath expr="//field[@name='private_phone']" position="after">
+                <field name="insurance_type_id"/>
+            </xpath>
+            <xpath expr="//field[@name='sex']" position="before">
+                <field name="religion_id"/>
+                <field name="blood_group"/>
+            </xpath>
+            <xpath expr="//field[@name='barcode']" position="attributes">
+                <attribute name="readonly">1</attribute>
+                <attribute name="force_save">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='generate_random_barcode']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

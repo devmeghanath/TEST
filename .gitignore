@@ -1,0 +1,16 @@
+# compiled python files
+*.py[co]
+__pycache__/
+
+# PyCharm
+.idea/
+
+# VSCode
+.vscode/
+
+# Virtual environments
+venv/
+.env/
+.venv/
+ENV/
+env/
